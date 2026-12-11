@@ -56,7 +56,8 @@ export async function submitReview(_prev: ActionResult | null, fd: FormData): Pr
   const comment = str(fd, "comment").slice(0, 500) || null;
   const supabase = await createClient();
 
-  const row = { user_id: profile.id, reviewer_name: profile.full_name, rating, comment };
+  const anonymous = fd.get("anonymous") === "on";
+  const row = { user_id: profile.id, reviewer_name: anonymous ? null : profile.full_name, is_anonymous: anonymous, rating, comment };
   const { error } =
     target === "shop"
       ? await supabase.from("shop_reviews").upsert({ ...row, shop_id: targetId }, { onConflict: "shop_id,user_id" })

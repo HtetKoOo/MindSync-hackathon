@@ -118,7 +118,7 @@ export default async function AdminPage() {
             .map((r) => (
               <li key={r.id} className="card flex flex-wrap items-start gap-3 p-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm"><b>{r.reviewer_name}</b> on <b>{r.about}</b> <span className="text-amber-500">{"★".repeat(r.rating)}</span></p>
+                  <p className="text-sm"><b>{r.is_anonymous ? "Anonymous" : r.reviewer_name}</b> on <b>{r.about}</b> <span className="text-amber-500">{"★".repeat(r.rating)}</span></p>
                   {r.comment && <p className="text-sm text-stone-700">{r.comment}</p>}
                   <p className="text-xs text-stone-500">{dateTimeBkk(r.created_at)}</p>
                 </div>

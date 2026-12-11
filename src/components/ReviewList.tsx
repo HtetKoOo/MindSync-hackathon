@@ -8,7 +8,7 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
       {reviews.map((r) => (
         <li key={r.id} className="card p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold">{r.reviewer_name ?? "Student"}</span>
+            <span className="font-semibold">{r.is_anonymous ? "🕶️ Anonymous" : r.reviewer_name ?? "Student"}</span>
             <span className="text-amber-500" aria-label={`${r.rating} out of 5`}>
               {"★".repeat(r.rating)}
               <span className="text-stone-300">{"★".repeat(5 - r.rating)}</span>

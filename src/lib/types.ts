@@ -49,6 +49,7 @@ export type Review = {
   id: string;
   user_id: string;
   reviewer_name: string | null;
+  is_anonymous?: boolean;
   rating: number;
   comment: string | null;
   created_at: string;
