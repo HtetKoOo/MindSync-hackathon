@@ -55,7 +55,7 @@ export default async function ShopDashboard() {
   return (
     <div className="space-y-6">
       <AutoRefresh seconds={5} />
-      <NewOrderAlert pending={incoming.length} />
+      <NewOrderAlert pending={incoming.length + list.filter((o) => o.payment_status === "claimed").length} />
       <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
         <span className="text-5xl" aria-hidden>{shop.emoji}</span>
         <div className="flex-1">
@@ -69,6 +69,12 @@ export default async function ShopDashboard() {
           <Link href="/shop/menu" className="btn-secondary">Menu & shop info</Link>
         </div>
       </section>
+
+      {!shop.promptpay_id && (
+        <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800 ring-1 ring-red-200" role="alert">
+          ⚠️ Add your PromptPay number in <Link href="/shop/menu" className="underline">Menu &amp; shop info</Link>. Customers cannot order until you do.
+        </p>
+      )}
 
       <section className="grid grid-cols-3 gap-3 text-center">
         <div className="card p-3"><p className="text-2xl font-extrabold">{incoming.length}</p><p className="text-xs text-stone-600">New</p></div>

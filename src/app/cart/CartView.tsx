@@ -152,15 +152,16 @@ export function CartView({ signedIn, defaults }: { signedIn: boolean; defaults: 
         <div className="flex justify-between"><span>Subtotal</span><span>{baht(subtotal)}</span></div>
         {type === "delivery" && <div className="flex justify-between"><span>Delivery fee</span><span>{baht(fee)}</span></div>}
         <div className="flex justify-between pt-1 text-lg font-extrabold"><span>Total</span><span>{baht(subtotal + fee)}</span></div>
-        <p className="pt-1 text-xs text-stone-500">Pay at the shop or on delivery. (Online payment is planned for a later version.)</p>
+        <p className="pt-1 text-xs text-stone-500">💳 Next step: pay by PromptPay QR. The shop confirms your payment, then starts cooking.</p>
       </div>
 
       {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200" role="alert">{error}</p>}
+      {shop && !shop.promptpay_id && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">This shop has not set up PromptPay yet, so it cannot take orders.</p>}
       {shop && !shop.is_open && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">This shop is closed right now.</p>}
 
       {signedIn ? (
-        <button className="btn-primary w-full !py-3.5 !text-base" onClick={submit} disabled={pending || (shop ? !shop.is_open : false)}>
-          {pending ? "Placing order…" : `Place order · ${baht(subtotal + fee)}`}
+        <button className="btn-primary w-full !py-3.5 !text-base" onClick={submit} disabled={pending || (shop ? !shop.is_open || !shop.promptpay_id : false)}>
+          {pending ? "Placing order…" : `Place order & pay · ${baht(subtotal + fee)}`}
         </button>
       ) : (
         <Link href="/login?next=/cart" className="btn-primary w-full !py-3.5 !text-base">Sign in to place your order</Link>

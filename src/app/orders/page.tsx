@@ -13,7 +13,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   const supabase = await createClient();
   const { data } = await supabase
     .from("orders")
-    .select("*, order_items(*), shops(name_en, name_th, emoji)")
+    .select("*, order_items(*), shops(name_en, name_th, emoji, promptpay_id)")
     .eq("user_id", profile.id)
     .order("created_at", { ascending: false })
     .limit(30);
@@ -27,7 +27,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       <h1 className="text-2xl font-extrabold">My orders</h1>
       {newId && (
         <p className="rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-900 ring-1 ring-emerald-200" role="status">
-          ✅ Order sent! The shop will accept it soon. This page updates by itself.
+          ✅ Order created! Pay with PromptPay below. The shop confirms your payment, then starts cooking. This page updates by itself.
         </p>
       )}
       {orders.length === 0 && (

@@ -4,6 +4,7 @@
 
 KBU students have short breaks between classes. By the time class ends, popular dishes are sold out and the queues are long. Menus are mostly in Thai, so international students often can't tell what a dish is. KBU-Canteen lets students, teachers and staff:
 
+- pay by **PromptPay QR** (a real Thai QR with the amount filled in). The shop confirms the payment before it accepts the order
 - browse canteen shops and menus, with every dish named in **Thai and English**
 - **pre-order** about 30 minutes before class ends, then **dine in**, **take away**, or get it **delivered to their dorm** when the shop offers delivery
 - **rate and review** shops and individual dishes
@@ -29,7 +30,7 @@ Shop owners get a simple dashboard. They accept orders, move them through *accep
 ## Run locally
 
 1. Create a Supabase project. Under **Authentication → Providers → Email**, turn **Confirm email** off for the demo.
-2. In Supabase **SQL Editor**, run `supabase/schema.sql`, then `supabase/seed.sql` (demo shops and menus).
+2. In Supabase **SQL Editor**, run `supabase/schema.sql`, then `supabase/migration_payment.sql` (PromptPay payments), then `supabase/seed.sql` (demo shops and menus).
 3. Copy `.env.example` to `.env.local` and fill in the Project URL and anon key.
 4. Run:
    ```bash
@@ -45,11 +46,11 @@ Shop owners get a simple dashboard. They accept orders, move them through *accep
 
 ## Prototype limitations (honest list)
 
-- Payment happens at the shop or on delivery. No online payment yet.
+- PromptPay payments are confirmed by the shop owner checking their bank app. A payment gateway (e.g. webhook confirmation) is not connected yet.
 - Pictures are emoji placeholders. Real dish photos come next.
 - Demo shop and menu data are sample data, not KBU's real canteen list.
 - Order updates refresh every few seconds (polling), not push notifications.
 
 ## Next steps
 
-KBU single sign-on, PromptPay QR payment, real photos uploaded by shops, push notifications when food is ready, filters for halal, vegetarian, spicy level and budget, and a "show to vendor" Thai order card for international students.
+KBU single sign-on, automatic payment confirmation through a payment gateway, real photos uploaded by shops, push notifications when food is ready, filters for halal, vegetarian, spicy level and budget, and a "show to vendor" Thai order card for international students.

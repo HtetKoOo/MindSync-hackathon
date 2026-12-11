@@ -1,6 +1,7 @@
 export type Role = "user" | "shop" | "admin";
 export type OrderType = "dine_in" | "takeaway" | "delivery";
 export type OrderStatus = "pending" | "accepted" | "preparing" | "ready" | "completed" | "cancelled";
+export type PaymentStatus = "unpaid" | "claimed" | "paid";
 
 export type Profile = {
   id: string;
@@ -27,6 +28,7 @@ export type Shop = {
   is_active: boolean;
   delivery_available: boolean;
   delivery_fee: number;
+  promptpay_id: string | null;
 };
 
 export type MenuItem = {
@@ -71,12 +73,14 @@ export type Order = {
   customer_phone: string | null;
   note: string | null;
   status: OrderStatus;
+  payment_status: PaymentStatus;
+  paid_at: string | null;
   subtotal: number;
   delivery_fee: number;
   total: number;
   created_at: string;
   order_items?: OrderItem[];
-  shops?: Pick<Shop, "name_en" | "name_th" | "emoji"> | null;
+  shops?: Pick<Shop, "name_en" | "name_th" | "emoji" | "promptpay_id"> | null;
 };
 
 export type Rating = { avg_rating: number | null; review_count: number };

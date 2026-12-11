@@ -81,6 +81,11 @@ export function ShopInfoForm({ shop }: { shop: Shop }) {
         <label className="label" htmlFor="s-phone">Phone</label>
         <input id="s-phone" name="phone" type="tel" defaultValue={shop.phone ?? ""} className="input" />
       </div>
+      <div className="sm:col-span-2">
+        <label className="label" htmlFor="s-pp">PromptPay number (phone or citizen ID) *</label>
+        <input id="s-pp" name="promptpay_id" inputMode="numeric" defaultValue={shop.promptpay_id ?? ""} className="input" placeholder="08x-xxx-xxxx" />
+        <p className="mt-1 text-xs text-stone-500">Customers pay you by scanning a PromptPay QR made from this number. Required to receive orders.</p>
+      </div>
       <div>
         <label className="label" htmlFor="s-fee">Dorm delivery fee (฿)</label>
         <input id="s-fee" name="delivery_fee" type="number" min={0} defaultValue={shop.delivery_fee} className="input" />

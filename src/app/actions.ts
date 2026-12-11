@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, homeFor } from "@/lib/auth";
 import type { OrderStatus, OrderType, Role } from "@/lib/types";
+import { isValidPromptPayId } from "@/lib/promptpay";
 
 export type ActionResult = { ok: boolean; message: string; id?: string };
 
@@ -109,6 +110,20 @@ export async function placeOrder(input: {
   return { ok: true, message: "Order placed!", id: data as string };
 }
 
+export async function claimPayment(fd: FormData) {
+  const supabase = await createClient();
+  await supabase.rpc("claim_payment", { p_order_id: str(fd, "id") });
+  revalidatePath("/orders");
+  revalidatePath("/shop");
+}
+
+export async function confirmPayment(fd: FormData) {
+  const supabase = await createClient();
+  await supabase.rpc("confirm_payment", { p_order_id: str(fd, "id"), p_received: str(fd, "received") === "true" });
+  revalidatePath("/shop");
+  revalidatePath("/orders");
+}
+
 export async function setOrderStatus(fd: FormData) {
   const supabase = await createClient();
   await supabase.rpc("set_order_status", { p_order_id: str(fd, "id"), p_status: str(fd, "status") as OrderStatus });
@@ -129,10 +144,15 @@ async function myShopId() {
 export async function updateShop(_prev: ActionResult | null, fd: FormData): Promise<ActionResult> {
   const shopId = await myShopId();
   if (!shopId) return { ok: false, message: "No shop is linked to your account." };
+  const promptpay = str(fd, "promptpay_id").replace(/[^0-9]/g, "");
+  if (promptpay && !isValidPromptPayId(promptpay)) {
+    return { ok: false, message: "PromptPay must be a 10-digit phone number or 13-digit ID number." };
+  }
   const supabase = await createClient();
   const { error } = await supabase
     .from("shops")
     .update({
+      promptpay_id: promptpay || null,
       name_th: str(fd, "name_th"),
       name_en: str(fd, "name_en"),
       description: str(fd, "description") || null,
