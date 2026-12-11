@@ -4,7 +4,7 @@
 
 Order from Kasem Bundit University canteen shops before class ends. Pay by PromptPay QR, then dine in, take away, or get free delivery to your dorm.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** https://kbu-canteen.vercel.app
 
 | Demo account | Email | Password | Try |
 |---|---|---|---|
