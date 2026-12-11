@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #fff7ed;
-  --color-brand-100: #ffedd5;
-  --color-brand-500: #ea580c;
-  --color-brand-600: #c2410c;
-  --color-brand-700: #9a3412;
+  /* KBU colours: university orange, amber accent, charcoal bar */
+  --color-brand-50: #fdf1e9;
+  --color-brand-100: #fbdcc8;
+  --color-brand-500: #e8602c;
+  --color-brand-600: #cc4a1a;
+  --color-brand-700: #9c3412;
+  --color-kbu-amber: #f5a623;
+  --color-kbu-charcoal: #3b3b3b;
+  --color-kbu-maroon: #8b1a1a;
   --font-sans: "Noto Sans Thai", "Thonburi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html { -webkit-text-size-adjust: 100%; }
-body { @apply bg-stone-50 text-stone-900 antialiased; }
+body { @apply text-stone-900 antialiased; background: linear-gradient(180deg, #f9d9c4 0, #fcefe6 220px, #fafaf9 520px) no-repeat, #fafaf9; }
+h1 { color: var(--color-kbu-maroon); }
 
 :focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; }
 
