@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-500: #ea580c;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+  --font-sans: "Noto Sans Thai", "Thonburi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-stone-50 text-stone-900 antialiased; }
+
+:focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+@utility btn-primary { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
+@utility btn-secondary { @apply btn bg-white text-stone-800 ring-1 ring-stone-300 hover:bg-stone-100; }
+@utility btn-danger { @apply btn bg-white text-red-700 ring-1 ring-red-300 hover:bg-red-50; }
+@utility card { @apply rounded-2xl bg-white ring-1 ring-stone-200 shadow-sm; }
+@utility input { @apply w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100; }
+@utility label { @apply mb-1 block text-sm font-medium text-stone-700; }
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
