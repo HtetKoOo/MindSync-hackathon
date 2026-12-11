@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function NavLink({ href, icon, label }: { href: string; icon: string; label: string }) {
+export function NavLink({ href, icon, label, exact }: { href: string; icon: string; label: string; exact?: boolean }) {
   const path = usePathname();
-  const active = path === href || (href !== "/" && path.startsWith(href + "/"));
+  const active = path === href || (!exact && href !== "/" && path.startsWith(href + "/"));
   return (
     <Link
       href={href}

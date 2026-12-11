@@ -6,24 +6,12 @@ import { AutoRefresh } from "@/components/AutoRefresh";
 import { NewOrderAlert } from "@/components/NewOrderAlert";
 import { OrderCard } from "@/components/OrderCard";
 import { Stars } from "@/components/Stars";
-import { SubmitButton } from "@/components/SubmitButton";
+import { Switch } from "@/components/Switch";
 import { baht } from "@/lib/format";
 import type { Order, Rating, Shop } from "@/lib/types";
 import { isOpenToday, openDaysText } from "@/lib/hours";
 
 export const dynamic = "force-dynamic";
-
-function Toggle({ field, on, labelOn, labelOff }: { field: string; on: boolean; labelOn: string; labelOff: string }) {
-  return (
-    <form action={toggleShopFlag}>
-      <input type="hidden" name="field" value={field} />
-      <input type="hidden" name="value" value={String(!on)} />
-      <SubmitButton className={on ? "btn bg-emerald-600 text-white hover:bg-emerald-700" : "btn-secondary"} pendingText="…">
-        {on ? labelOn : labelOff}
-      </SubmitButton>
-    </form>
-  );
-}
 
 export default async function ShopDashboard() {
   const profile = await requireRole(["shop", "admin"], "/shop");
@@ -65,8 +53,7 @@ export default async function ShopDashboard() {
           <Link href="/shop/reviews" className="hover:underline"><Stars value={r?.avg_rating} count={r?.review_count} /></Link>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Toggle field="is_open" on={shop.is_open} labelOn="● Open now" labelOff="Closed · tap to open" />
-          <Toggle field="delivery_available" on={shop.delivery_available} labelOn="🛵 Free delivery on" labelOff="Delivery off" />
+
           <Link href="/shop/reviews" className="btn-secondary">⭐ Reviews</Link>
           <Link href="/shop/menu" className="btn-secondary">Menu & shop info</Link>
         </div>
@@ -82,6 +69,11 @@ export default async function ShopDashboard() {
           ⚠️ Add your PromptPay number in <Link href="/shop/menu" className="underline">Menu &amp; shop info</Link>. Customers cannot order until you do.
         </p>
       )}
+
+      <section className="card flex flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4">
+        <Switch checked={shop.is_open} label="Shop open" onText="Shop is open" offText="Shop is closed" action={toggleShopFlag} fields={{ field: "is_open" }} />
+        <Switch checked={shop.delivery_available} label="Free dorm delivery" onText="🛵 Free dorm delivery on" offText="🛵 Dorm delivery off" action={toggleShopFlag} fields={{ field: "delivery_available" }} />
+      </section>
 
       <section className="grid grid-cols-3 gap-3 text-center">
         <div className="card p-3"><p className="text-2xl font-extrabold">{incoming.length}</p><p className="text-xs text-stone-600">New</p></div>

@@ -8,7 +8,7 @@ import type { Order } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ new?: string }> }) {
-  const profile = await requireRole(["user", "shop", "admin"], "/orders");
+  const profile = await requireRole(["user", "admin"], "/orders");
   const { new: newId } = await searchParams;
   const supabase = await createClient();
   const { data } = await supabase

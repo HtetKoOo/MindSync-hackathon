@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { deleteMenuItem, toggleItemAvailable } from "@/app/actions";
 import { SubmitButton } from "@/components/SubmitButton";
+import { Switch } from "@/components/Switch";
 import { baht } from "@/lib/format";
 import type { MenuItem, Shop } from "@/lib/types";
 import { MenuItemForm, ShopInfoForm } from "./forms";
@@ -34,13 +35,7 @@ export default async function ManageMenu() {
                   <span className="block font-semibold" lang="th">{m.name_th}</span>
                   <span className="block text-sm text-stone-600">{m.name_en} · {baht(m.price)}{m.category ? ` · ${m.category}` : ""}</span>
                 </span>
-                <form action={toggleItemAvailable}>
-                  <input type="hidden" name="id" value={m.id} />
-                  <input type="hidden" name="value" value={String(!m.is_available)} />
-                  <SubmitButton className={m.is_available ? "btn bg-emerald-600 text-white hover:bg-emerald-700" : "btn bg-red-600 text-white hover:bg-red-700"} pendingText="…">
-                    {m.is_available ? "Available" : "Sold out"}
-                  </SubmitButton>
-                </form>
+                <Switch checked={m.is_available} label={`${m.name_en} available`} onText="Available" offText="Sold out" action={toggleItemAvailable} fields={{ id: m.id }} />
               </div>
               <details className="mt-2">
                 <summary className="cursor-pointer text-sm font-semibold text-brand-600">Edit</summary>

@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { redirectShopOwner } from "@/lib/auth";
 import { ShopBrowser, type ShopCard } from "@/components/ShopBrowser";
 import type { Rating, Shop } from "@/lib/types";
 import { closedLabel, isOpenNow, openDaysText } from "@/lib/hours";
@@ -6,6 +7,7 @@ import { closedLabel, isOpenNow, openDaysText } from "@/lib/hours";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  await redirectShopOwner();
   const supabase = await createClient();
   const [{ data: shops, error: shopsError }, { data: ratings }, { data: dishes }] = await Promise.all([
     supabase.from("shops").select("*").eq("is_active", true).order("name_en"),

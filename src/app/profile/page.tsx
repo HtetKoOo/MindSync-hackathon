@@ -38,11 +38,11 @@ export default async function ProfilePage() {
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold">My details</h2>
-        <p className="text-sm text-stone-600">Your phone and dorm are filled in automatically when you order.</p>
+        {profile.role !== "shop" && <p className="text-sm text-stone-600">Your phone and dorm are filled in automatically when you order.</p>}
         <ProfileForm profile={{ full_name: profile.full_name ?? "", phone: profile.phone ?? "", dorm: profile.dorm ?? "" }} />
       </section>
 
-      <section className="space-y-3">
+      {profile.role !== "shop" && <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold">My reviews ({reviews.length})</h2>
           <Link href="/orders" className="text-sm font-semibold text-brand-600 underline">My orders →</Link>
@@ -61,7 +61,7 @@ export default async function ProfilePage() {
             ))}
           </ul>
         )}
-      </section>
+      </section>}
     </div>
   );
 }

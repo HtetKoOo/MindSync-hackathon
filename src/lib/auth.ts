@@ -21,6 +21,13 @@ export async function requireRole(roles: Role[], next = "/"): Promise<Profile> {
   return profile;
 }
 
+// Shop owners only manage their own shop: send them to the dashboard from customer pages.
+export async function redirectShopOwner() {
+  const profile = await getProfile();
+  if (profile?.role === "shop") redirect("/shop");
+  return profile;
+}
+
 export function homeFor(role: Role) {
   return role === "admin" ? "/admin" : role === "shop" ? "/shop" : "/";
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getProfile } from "@/lib/auth";
+import { redirectShopOwner } from "@/lib/auth";
 import { Stars } from "@/components/Stars";
 import { AddToCart } from "@/components/AddToCart";
 import { ReviewForm } from "@/components/ReviewForm";
@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await createClient();
-  const profile = await getProfile();
+  const profile = await redirectShopOwner();
 
   const { data: item } = await supabase.from("menu_items").select("*, shops(*)").eq("id", id).maybeSingle();
   if (!item) notFound();
