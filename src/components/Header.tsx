@@ -18,23 +18,23 @@ export async function Header() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-0.5 text-sm sm:gap-1" aria-label="Main">
-          {role === "admin" && <NavLink href="/admin" icon="⚙️" label="Admin" />}
+        <nav className="flex items-center gap-1.5 text-sm sm:gap-2" aria-label="Main">
+          {role === "admin" && <NavLink href="/admin" icon="gear" label="Admin" />}
           {role === "shop" ? (
             <>
-              <NavLink href="/shop" icon="🔔" label="Orders" exact />
-              <NavLink href="/shop/menu" icon="🍽️" label="Menu" />
-              <NavLink href="/shop/reviews" icon="⭐" label="Reviews" />
+              <NavLink href="/shop" icon="bell" label="Orders" exact />
+              <NavLink href="/shop/menu" icon="utensils" label="Menu" />
+              <NavLink href="/shop/reviews" icon="star" label="Reviews" />
             </>
           ) : (
             <>
-              {profile && <NavLink href="/orders" icon="🧾" label="Orders" />}
+              {profile && <NavLink href="/orders" icon="receipt" label="Orders" />}
               <CartLink />
             </>
           )}
           {profile ? (
             <Link href="/profile" className="ml-1 flex items-center gap-1.5 rounded-xl px-1.5 py-1.5 font-semibold hover:bg-white/15" aria-label="My profile">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-sm font-bold text-brand-700" aria-hidden>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-sm font-bold text-brand-700 shadow-sm ring-2 ring-white/60" aria-hidden>
                 {(profile.full_name ?? profile.email ?? "?").trim().charAt(0).toUpperCase()}
               </span>
               <span className="hidden max-w-24 truncate md:inline">{profile.full_name}</span>

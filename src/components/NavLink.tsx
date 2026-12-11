@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { icons, type IconName } from "./Icons";
 
-export function NavLink({ href, icon, label, exact }: { href: string; icon: string; label: string; exact?: boolean }) {
+export function NavLink({ href, icon, label, exact }: { href: string; icon: IconName; label: string; exact?: boolean }) {
   const path = usePathname();
   const active = path === href || (!exact && href !== "/" && path.startsWith(href + "/"));
   return (
@@ -11,9 +12,11 @@ export function NavLink({ href, icon, label, exact }: { href: string; icon: stri
       href={href}
       aria-current={active ? "page" : undefined}
       aria-label={label}
-      className={`flex items-center gap-1.5 rounded-xl px-2.5 py-2 font-semibold transition sm:px-3 ${active ? "bg-white/25 ring-1 ring-white/40" : "hover:bg-white/15"}`}
+      className={`flex h-10 items-center gap-2 rounded-full px-2.5 font-semibold ring-1 transition sm:px-3.5 ${
+        active ? "bg-white text-brand-700 ring-white shadow-sm" : "bg-white/15 text-white ring-white/35 hover:bg-white/25"
+      }`}
     >
-      <span aria-hidden>{icon}</span>
+      {icons[icon]}
       <span className="hidden sm:inline">{label}</span>
     </Link>
   );
