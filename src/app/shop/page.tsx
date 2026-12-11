@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { toggleShopFlag } from "@/app/actions";
 import { AutoRefresh } from "@/components/AutoRefresh";
+import { NewOrderAlert } from "@/components/NewOrderAlert";
 import { OrderCard } from "@/components/OrderCard";
 import { Stars } from "@/components/Stars";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -53,7 +54,8 @@ export default async function ShopDashboard() {
 
   return (
     <div className="space-y-6">
-      <AutoRefresh seconds={6} />
+      <AutoRefresh seconds={5} />
+      <NewOrderAlert pending={incoming.length} />
       <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
         <span className="text-5xl" aria-hidden>{shop.emoji}</span>
         <div className="flex-1">
