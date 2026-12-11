@@ -193,7 +193,12 @@ export async function toggleShopFlag(fd: FormData) {
   const field = str(fd, "field");
   if (field !== "is_open" && field !== "delivery_available") return;
   const supabase = await createClient();
-  await supabase.from("shops").update({ [field]: str(fd, "value") === "true" }).eq("id", shopId);
+  const value = str(fd, "value") === "true";
+  if (field === "is_open" && value) {
+    const { data } = await supabase.from("shops").select("promptpay_id").eq("id", shopId).single();
+    if (!data?.promptpay_id) return; // cannot open without PromptPay
+  }
+  await supabase.from("shops").update({ [field]: value }).eq("id", shopId);
   revalidatePath("/shop");
   revalidatePath("/");
 }

@@ -10,6 +10,7 @@ import { baht, ORDER_TYPE_LABEL } from "@/lib/format";
 import type { OrderType, Shop } from "@/lib/types";
 import { closedLabel, isOpenNow } from "@/lib/hours";
 import { FoodImage } from "@/components/FoodImage";
+import { BackLink } from "@/components/BackLink";
 
 function bangkokNowMinutes() {
   const parts = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Bangkok" }).formatToParts(new Date());
@@ -87,6 +88,7 @@ export function CartView({ signedIn, defaults }: { signedIn: boolean; defaults: 
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
+      <BackLink href={`/shops/${cart.shopId}`} label={`Back to ${cart.shopName}`} />
       <h1 className="text-2xl font-extrabold">Your order</h1>
       <p className="text-sm text-stone-600">
         From <Link href={`/shops/${cart.shopId}`} className="font-semibold underline">{cart.shopName}</Link>

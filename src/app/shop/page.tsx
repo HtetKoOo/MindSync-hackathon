@@ -67,12 +67,15 @@ export default async function ShopDashboard() {
       )}
       {!shop.promptpay_id && (
         <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800 ring-1 ring-red-200" role="alert">
-          ⚠️ Add your PromptPay number in <Link href="/shop/menu" className="underline">Menu &amp; shop info</Link>. Customers cannot order until you do.
+          ⚠️ Your shop is closed until you add a PromptPay number (customers pay you by QR). Add it in <Link href="/shop/menu" className="underline">Menu &amp; shop info</Link>, then switch the shop open.
         </p>
       )}
 
       <section className="card flex flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4">
-        <Switch checked={shop.is_open} label="Shop open" onText="Shop is open" offText="Shop is closed" action={toggleShopFlag} fields={{ field: "is_open" }} />
+        <div>
+          <Switch checked={shop.is_open} label="Shop open" onText="Shop is open" offText="Shop is closed" action={toggleShopFlag} fields={{ field: "is_open" }} locked={!shop.promptpay_id} hint="Add your PromptPay number first" />
+          {!shop.promptpay_id && <p className="text-xs font-semibold text-red-700">Add your PromptPay number to open the shop.</p>}
+        </div>
         <Switch checked={shop.delivery_available} label="Free dorm delivery" onText="🛵 Free dorm delivery on" offText="🛵 Dorm delivery off" action={toggleShopFlag} fields={{ field: "delivery_available" }} />
       </section>
 

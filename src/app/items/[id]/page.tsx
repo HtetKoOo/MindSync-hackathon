@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -33,7 +34,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
 
   return (
     <div className="space-y-6">
-      <Link href={`/shops/${s.id}`} className="text-sm font-semibold text-stone-600 hover:text-stone-900">← {s.name_en}</Link>
+      <BackLink href={`/shops/${s.id}`} label={`Back to ${s.name_en}`} />
 
       <section className="card overflow-hidden">
         {m.image_url ? (

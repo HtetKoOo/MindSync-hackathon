@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -43,7 +44,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
 
   return (
     <div className="space-y-6">
-      <Link href="/" className="text-sm font-semibold text-stone-600 hover:text-stone-900">← All shops</Link>
+      <BackLink href="/" label="All shops" />
 
       <section className="card flex flex-col gap-4 overflow-hidden p-5 sm:flex-row sm:items-center">
         {s.image_url ? (

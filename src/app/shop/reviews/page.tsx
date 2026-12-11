@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -36,7 +37,7 @@ export default async function ShopReviewsPage() {
 
   return (
     <div className="space-y-6">
-      <Link href="/shop" className="text-sm font-semibold text-stone-600 hover:text-stone-900">← Orders</Link>
+      <BackLink href="/shop" label="Back to orders" />
       <h1 className="text-2xl font-extrabold">Reviews</h1>
 
       <section className="card flex flex-wrap items-center gap-4 p-5">
