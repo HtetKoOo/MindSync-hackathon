@@ -73,32 +73,44 @@ export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
       {list.length === 0 ? (
         <p className="card p-6 text-stone-600">No shops match. Try another word or clear the filters.</p>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map(({ s, matches }) => {
             const body = (
               <>
-                {s.image_url ? (
-                  <FoodImage src={s.image_url} emoji={s.emoji} alt={s.name_en} className="h-20 w-20 rounded-2xl text-4xl" />
-                ) : (
-                  <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl text-4xl" style={{ backgroundColor: `${s.color}22` }} aria-hidden>
-                    {s.emoji}
+                <span className="relative block h-36 overflow-hidden">
+                  {s.image_url ? (
+                    <FoodImage src={s.image_url} emoji={s.emoji} alt={s.name_en} className="h-full w-full transition duration-300 group-hover:scale-105" />
+                  ) : (
+                    <span
+                      className="grid h-full w-full place-items-center text-6xl transition duration-300 group-hover:scale-105"
+                      style={{ background: `radial-gradient(circle at 30% 20%, ${s.color}55, ${s.color}22 60%, #fff7ed)` }}
+                      aria-hidden
+                    >
+                      <span className="drop-shadow-md">{s.emoji}</span>
+                    </span>
+                  )}
+                  <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                    <span className={`badge shadow-sm ${s.open_now ? "bg-emerald-500 text-white" : "bg-stone-700 text-white"}`}>{s.open_now ? "● Open now" : `🔒 ${s.closed_label}`}</span>
+                    {s.open_now && s.delivery_available && <span className="badge bg-white/95 text-sky-800 shadow-sm">🛵 Free delivery</span>}
                   </span>
-                )}
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-base font-bold">{s.name_en}</span>
-                  <span className="block truncate text-sm text-stone-600" lang="th">{s.name_th}</span>
-                  <span className="mt-2 flex flex-wrap items-center gap-2">
-                    <Stars value={s.avg_rating} count={s.review_count} />
-                    {s.min_price !== null && <span className="text-sm text-stone-600">{baht(s.min_price)}–{baht(s.max_price ?? s.min_price)}</span>}
+                  {s.min_price !== null && (
+                    <span className="absolute bottom-3 right-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-stone-800 shadow-sm">
+                      {baht(s.min_price)}–{baht(s.max_price ?? s.min_price)}
+                    </span>
+                  )}
+                </span>
+                <span className="block space-y-1 p-4">
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="min-w-0">
+                      <span className="block truncate text-base font-extrabold">{s.name_en}</span>
+                      <span className="block truncate text-sm text-stone-600" lang="th">{s.name_th}</span>
+                    </span>
+                    <span className="shrink-0 rounded-lg bg-amber-50 px-2 py-1"><Stars value={s.avg_rating} count={s.review_count} /></span>
                   </span>
-                  <span className="mt-2 flex flex-wrap gap-1.5">
-                    <span className={`badge ${s.open_now ? "bg-emerald-100 text-emerald-900" : "bg-stone-300 text-stone-800"}`}>{s.open_now ? "● Open" : `🔒 ${s.closed_label}`}</span>
-                    {s.open_now && s.delivery_available && <span className="badge bg-sky-100 text-sky-900">🛵 Free dorm delivery</span>}
-                    {s.location && <span className="badge bg-stone-100 text-stone-700">📍 {s.location}</span>}
-                  </span>
-                  {!s.open_now && <span className="mt-1 block text-xs text-stone-600">{s.days_text}</span>}
+                  {s.location && <span className="block truncate text-xs text-stone-500">📍 {s.location}</span>}
+                  {!s.open_now && <span className="block text-xs font-semibold text-stone-600">{s.days_text}</span>}
                   {matches.length > 0 && (
-                    <span className="mt-2 block truncate text-xs text-brand-700">
+                    <span className="block truncate text-xs font-semibold text-brand-700">
                       Has: {matches.slice(0, 3).map((d) => d.name_en).join(", ")}
                     </span>
                   )}
@@ -108,9 +120,9 @@ export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
             return (
               <li key={s.id}>
                 {s.open_now ? (
-                  <Link href={`/shops/${s.id}`} prefetch className="card flex gap-4 p-4 transition hover:-translate-y-0.5 hover:shadow-md">{body}</Link>
+                  <Link href={`/shops/${s.id}`} prefetch className="card group block overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10">{body}</Link>
                 ) : (
-                  <div aria-disabled="true" title={`${s.name_en} is ${s.closed_label.toLowerCase()}`} className="card flex cursor-not-allowed gap-4 bg-stone-100 p-4 opacity-60 grayscale">{body}</div>
+                  <div aria-disabled="true" title={`${s.name_en} is ${s.closed_label.toLowerCase()}`} className="card block cursor-not-allowed overflow-hidden opacity-55 grayscale">{body}</div>
                 )}
               </li>
             );

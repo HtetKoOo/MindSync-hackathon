@@ -38,15 +38,44 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl bg-gradient-to-br from-brand-500 to-amber-500 p-6 text-white shadow-sm">
-        <p className="text-sm font-semibold opacity-90">Life at KBU 🍽️</p>
-        <h1 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">What do you want to eat today?</h1>
-        <p className="mt-2 max-w-xl text-sm opacity-95">
-          Order 30 minutes before class ends, then dine in, take away, or get it delivered to your dorm. No more sold-out food or long queues.
-        </p>
-        <p className="mt-4 inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
-          {openCount} of {list.length} shops open now
-        </p>
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#d9481a] via-brand-500 to-[#f5a623] p-6 text-white shadow-lg shadow-brand-500/20 sm:p-8">
+        <div className="pointer-events-none absolute -right-6 -top-6 select-none text-[9rem] leading-none opacity-20 sm:text-[12rem]" aria-hidden>🍜</div>
+        <div className="pointer-events-none absolute bottom-2 right-24 hidden select-none text-6xl opacity-25 sm:block" aria-hidden>🧋</div>
+        <div className="relative max-w-xl">
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider ring-1 ring-white/30">
+            Life at KBU · โรงอาหาร
+          </p>
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight !text-white sm:text-4xl">What do you want to eat today?</h1>
+          <p className="mt-2 text-sm opacity-95 sm:text-base">
+            Order before class ends. Your food is ready when you arrive, or delivered free to your dorm.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold sm:text-sm">
+            <span className="rounded-full bg-white px-3 py-1.5 text-brand-700 shadow-sm">● {openCount} of {list.length} shops open now</span>
+            <span className="rounded-full bg-white/20 px-3 py-1.5 ring-1 ring-white/30">🛵 Free dorm delivery</span>
+            <span className="rounded-full bg-white/20 px-3 py-1.5 ring-1 ring-white/30">💳 PromptPay</span>
+            <span className="rounded-full bg-white/20 px-3 py-1.5 ring-1 ring-white/30">🇹🇭 ไทย / English menus</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="How it works" className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+        {[
+          ["🔎", "Pick a dish", "Thai + English menu"],
+          ["⏰", "Choose a time", "Order 30 min ahead"],
+          ["💳", "Pay by PromptPay", "Scan the QR"],
+          ["🍽️", "Eat or get delivery", "Dine in · take away · dorm"],
+        ].map(([icon, title, sub], i) => (
+          <div key={title} className="card flex items-center gap-3 p-3">
+            <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-xl" aria-hidden>
+              {icon}
+              <span className="absolute -left-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-brand-500 text-[10px] font-bold text-white">{i + 1}</span>
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block text-sm font-bold">{title}</span>
+              <span className="block truncate text-xs text-stone-500">{sub}</span>
+            </span>
+          </div>
+        ))}
       </section>
 
       {shopsError && (
