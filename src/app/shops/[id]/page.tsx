@@ -84,7 +84,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
         {[...groups.entries()].map(([cat, list]) => (
           <div key={cat}>
             <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-stone-500">{cat}</h3>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {list.map((m) => {
                 const r = ratingBy.get(m.id);
                 return (

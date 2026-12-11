@@ -9,7 +9,7 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b-[3px] border-kbu-amber bg-gradient-to-r from-[#e2531f] via-brand-500 to-[#f0883c] text-white shadow-md">
-      <div className="mx-auto flex max-w-5xl items-center gap-1 px-3 py-2.5 sm:gap-2 sm:px-4">
+      <div className="mx-auto flex w-full max-w-[1800px] items-center gap-1 px-3 py-2.5 sm:gap-2 sm:px-6 lg:px-10">
         <Link href={role === "shop" ? "/shop" : "/"} className="mr-auto flex min-w-0 items-center gap-2" aria-label="KBU-Canteen home">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/20 text-lg ring-1 ring-white/40" aria-hidden>🍜</span>
           <span className="min-w-0 leading-tight">

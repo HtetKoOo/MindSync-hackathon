@@ -73,7 +73,7 @@ export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
       {list.length === 0 ? (
         <p className="card p-6 text-stone-600">No shops match. Try another word or clear the filters.</p>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {list.map(({ s, matches }) => {
             const body = (
               <>

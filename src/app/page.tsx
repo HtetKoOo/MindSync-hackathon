@@ -41,7 +41,7 @@ export default async function HomePage() {
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#d9481a] via-brand-500 to-[#f5a623] p-6 text-white shadow-lg shadow-brand-500/20 sm:p-8">
         <div className="pointer-events-none absolute -right-6 -top-6 select-none text-[9rem] leading-none opacity-20 sm:text-[12rem]" aria-hidden>🍜</div>
         <div className="pointer-events-none absolute bottom-2 right-24 hidden select-none text-6xl opacity-25 sm:block" aria-hidden>🧋</div>
-        <div className="relative max-w-xl">
+        <div className="relative max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider ring-1 ring-white/30">
             Life at KBU · โรงอาหาร
           </p>
@@ -58,7 +58,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-label="How it works" className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+      <section aria-label="How it works" className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
         {[
           ["🔎", "Pick a dish", "Thai + English menu"],
           ["⏰", "Choose a time", "Order 30 min ahead"],

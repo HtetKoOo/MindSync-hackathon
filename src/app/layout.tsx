@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-dvh flex-col">
         <CartProvider>
           <Header />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-5">{children}</main>
+          <main className="mx-auto w-full max-w-[1800px] flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-10">{children}</main>
           <CartBar />
           <footer className="border-t-[3px] border-kbu-amber bg-kbu-charcoal px-4 py-4 text-center text-xs text-white/85">
             <p className="font-semibold">KBU-Canteen · KBU Hackathon 2026 · Team MindSync</p>
