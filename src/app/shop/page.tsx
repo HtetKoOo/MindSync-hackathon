@@ -30,6 +30,7 @@ export default async function ShopDashboard() {
   }
   const shop = shopRow as Shop;
 
+  await supabase.rpc("expire_unpaid_orders"); // cancels orders left unpaid for 15+ minutes
   const startOfDay = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" }) + "T00:00:00+07:00").toISOString();
   const [{ data: orders }, { data: rating }] = await Promise.all([
     supabase.from("orders").select("*, order_items(*)").eq("shop_id", shop.id).gte("created_at", startOfDay).order("created_at", { ascending: true }),

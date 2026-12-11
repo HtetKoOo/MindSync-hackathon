@@ -6,7 +6,12 @@ import { CartBar } from "@/components/CartBar";
 
 export const metadata: Metadata = {
   title: "KBU-Canteen",
-  description: "Browse KBU canteen shops, pre-order before class ends, and get food delivered to your dorm.",
+  description: "Order from KBU canteen shops before class ends: Thai + English menus, PromptPay QR payment, free dorm delivery, and reviews.",
+  openGraph: {
+    title: "KBU-Canteen · Order ahead at KBU",
+    description: "Thai + English menus, PromptPay QR payment, free dorm delivery. KBU Hackathon 2026 · Team MindSync.",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ea580c" };

@@ -38,6 +38,7 @@ async function PayPanel({ order: o }: { order: Order }) {
           <li>The amount is already filled in. Confirm the transfer.</li>
           <li>Tap <b>I&apos;ve paid</b>. The shop checks it and starts cooking.</li>
         </ol>
+        <p className="text-xs opacity-80">⏱️ Please pay within 15 minutes, or the order is cancelled automatically.</p>
         <form action={claimPayment}>
           <input type="hidden" name="id" value={o.id} />
           <SubmitButton className="btn w-full bg-white !text-base text-[#113566] hover:bg-sky-50 sm:w-auto" pendingText="Sending…">✓ I&apos;ve paid</SubmitButton>

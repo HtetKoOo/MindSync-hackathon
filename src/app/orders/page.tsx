@@ -11,6 +11,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   const profile = await requireRole(["user", "admin"], "/orders");
   const { new: newId } = await searchParams;
   const supabase = await createClient();
+  await supabase.rpc("expire_unpaid_orders");
   const { data } = await supabase
     .from("orders")
     .select("*, order_items(*), shops(name_en, name_th, emoji, promptpay_id)")
