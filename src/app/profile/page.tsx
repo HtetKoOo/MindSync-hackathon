@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { dateTimeBkk } from "@/lib/format";
 import { ProfileForm } from "./ProfileForm";
+import { signOut } from "@/app/actions";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,9 @@ export default async function ProfilePage() {
           <h1 className="truncate text-2xl font-extrabold">{profile.full_name}</h1>
           <p className="truncate text-sm text-stone-600">{profile.email}</p>
         </div>
+        <form action={signOut} className="ml-auto">
+          <button className="btn-secondary">Sign out</button>
+        </form>
       </section>
 
       <section className="space-y-3">

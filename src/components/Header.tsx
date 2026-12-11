@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getProfile } from "@/lib/auth";
-import { signOut } from "@/app/actions";
 import { CartLink } from "./CartLink";
+import { NavLink } from "./NavLink";
 
 export async function Header() {
   const profile = await getProfile();
@@ -9,36 +9,29 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-stone-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3">
-        <Link href="/" className="mr-auto flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-lg" aria-hidden>🍜</span>
-          <span className="leading-tight">
-            <span className="block text-base font-extrabold tracking-tight">KBU-Canteen</span>
-            <span className="block text-[11px] text-stone-500">โรงอาหาร · Order ahead</span>
+      <div className="mx-auto flex max-w-5xl items-center gap-1 px-3 py-2.5 sm:gap-2 sm:px-4">
+        <Link href="/" className="mr-auto flex min-w-0 items-center gap-2" aria-label="KBU-Canteen home">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-500 text-lg" aria-hidden>🍜</span>
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-base font-extrabold tracking-tight">KBU-Canteen</span>
+            <span className="hidden text-[11px] text-stone-500 sm:block">โรงอาหาร · Order ahead</span>
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1 text-sm">
-          {role === "admin" && <Link href="/admin" className="rounded-xl px-3 py-2 font-semibold hover:bg-stone-100">Admin</Link>}
-          {role === "shop" && <Link href="/shop" className="rounded-xl px-3 py-2 font-semibold hover:bg-stone-100">My shop</Link>}
-          {profile && <Link href="/orders" className="rounded-xl px-3 py-2 font-semibold hover:bg-stone-100">Orders</Link>}
-          {profile && (
-            <Link href="/profile" className="flex items-center gap-1.5 rounded-xl px-2 py-2 font-semibold hover:bg-stone-100" aria-label="My profile">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700" aria-hidden>
-                {(profile.full_name ?? profile.email ?? "?").trim().charAt(0).toUpperCase()}
-              </span>
-              <span className="hidden max-w-24 truncate sm:inline">{profile.full_name}</span>
-            </Link>
-          )}
+        <nav className="flex items-center gap-0.5 text-sm sm:gap-1" aria-label="Main">
+          {role === "admin" && <NavLink href="/admin" icon="⚙️" label="Admin" />}
+          {role === "shop" && <NavLink href="/shop" icon="🏪" label="My shop" />}
+          {profile && <NavLink href="/orders" icon="🧾" label="Orders" />}
           <CartLink />
           {profile ? (
-            <form action={signOut}>
-              <button className="rounded-xl px-3 py-2 font-semibold text-stone-600 hover:bg-stone-100" title={profile.email ?? ""}>
-                Sign out
-              </button>
-            </form>
+            <Link href="/profile" className="ml-1 flex items-center gap-1.5 rounded-xl px-1.5 py-1.5 font-semibold hover:bg-stone-100" aria-label="My profile">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-100 text-sm font-bold text-brand-700" aria-hidden>
+                {(profile.full_name ?? profile.email ?? "?").trim().charAt(0).toUpperCase()}
+              </span>
+              <span className="hidden max-w-24 truncate md:inline">{profile.full_name}</span>
+            </Link>
           ) : (
-            <Link href="/login" className="btn-primary !py-2">Sign in</Link>
+            <Link href="/login" className="btn-primary ml-1 !px-3 !py-2">Sign in</Link>
           )}
         </nav>
       </div>

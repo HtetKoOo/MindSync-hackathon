@@ -21,6 +21,7 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  await supabase.auth.getUser();
+  // Refreshes the session cookie when needed; verifies the JWT locally when possible.
+  await supabase.auth.getClaims();
   return response;
 }
