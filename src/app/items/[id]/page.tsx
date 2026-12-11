@@ -8,6 +8,7 @@ import { ReviewForm } from "@/components/ReviewForm";
 import { ReviewList } from "@/components/ReviewList";
 import { baht } from "@/lib/format";
 import type { MenuItem, Rating, Review, Shop } from "@/lib/types";
+import { isOpenNow } from "@/lib/hours";
 
 export const dynamic = "force-dynamic";
 
@@ -48,7 +49,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
             <AddToCart
               shop={{ id: s.id, name: s.name_en }}
               item={{ id: m.id, name_th: m.name_th, name_en: m.name_en, emoji: m.emoji, price: Number(m.price) }}
-              disabled={!m.is_available || !s.is_open}
+              disabled={!m.is_available || !isOpenNow(s)}
               disabledLabel={!m.is_available ? "Sold out" : "Shop closed"}
             />
           </div>

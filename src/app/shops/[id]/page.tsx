@@ -8,6 +8,7 @@ import { ReviewForm } from "@/components/ReviewForm";
 import { ReviewList } from "@/components/ReviewList";
 import { baht } from "@/lib/format";
 import type { MenuItem, Rating, Review, Shop } from "@/lib/types";
+import { closedLabel, isOpenNow, openDaysText } from "@/lib/hours";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
   const reviewList = (reviews ?? []) as Review[];
   const mine = profile ? reviewList.find((r) => r.user_id === profile.id) : null;
   const sr = shopRating as Rating | null;
+  const openNow = isOpenNow(s);
 
   return (
     <div className="space-y-6">
@@ -52,12 +54,13 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
           {s.description && <p className="mt-1 text-sm text-stone-700">{s.description}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
             <Stars value={sr?.avg_rating} count={sr?.review_count} size="lg" />
-            <span className={`badge ${s.is_open ? "bg-emerald-100 text-emerald-900" : "bg-stone-200 text-stone-700"}`}>
-              {s.is_open ? "● Open" : "Closed"}
+            <span className={`badge ${openNow ? "bg-emerald-100 text-emerald-900" : "bg-stone-300 text-stone-800"}`}>
+              {openNow ? "● Open" : `🔒 ${closedLabel(s)}`}
             </span>
+            <span className="badge bg-stone-100 text-stone-700">📅 {openDaysText(s.open_days)}</span>
             {s.open_time && s.close_time && <span className="badge bg-stone-100 text-stone-700">🕒 {s.open_time}–{s.close_time}</span>}
             {s.delivery_available ? (
-              <span className="badge bg-sky-100 text-sky-900">🛵 Dorm delivery {Number(s.delivery_fee) > 0 ? `+${baht(s.delivery_fee)}` : "free"}</span>
+              <span className="badge bg-sky-100 text-sky-900">🛵 Free dorm delivery</span>
             ) : (
               <span className="badge bg-stone-100 text-stone-600">No delivery · dine in or take away</span>
             )}
@@ -66,11 +69,11 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
         </div>
       </section>
 
-      {!s.is_open && (
-        <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">This shop is closed right now. You can browse the menu, but ordering opens when the shop does.</p>
+      {!openNow && (
+        <p className="rounded-xl bg-stone-200 p-3 text-sm font-semibold text-stone-800" role="status">🔒 This shop is {closedLabel(s).toLowerCase()} ({openDaysText(s.open_days)}). Ordering is turned off.</p>
       )}
 
-      <section className="space-y-5">
+      <section className={`space-y-5 ${openNow ? "" : "opacity-60 grayscale"}`}>
         <h2 className="text-lg font-bold">Menu</h2>
         {menu.length === 0 && <p className="text-sm text-stone-500">No menu items yet.</p>}
         {[...groups.entries()].map(([cat, list]) => (
@@ -95,7 +98,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
                     <AddToCart
                       shop={{ id: s.id, name: s.name_en }}
                       item={{ id: m.id, name_th: m.name_th, name_en: m.name_en, emoji: m.emoji, price: Number(m.price) }}
-                      disabled={!m.is_available || !s.is_open}
+                      disabled={!m.is_available || !openNow}
                       disabledLabel={!m.is_available ? "Sold out" : "Closed"}
                     />
                   </li>

@@ -29,6 +29,7 @@ export type Shop = {
   delivery_available: boolean;
   delivery_fee: number;
   promptpay_id: string | null;
+  open_days: number[];
 };
 
 export type MenuItem = {

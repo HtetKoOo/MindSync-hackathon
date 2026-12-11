@@ -9,6 +9,7 @@ import { Stars } from "@/components/Stars";
 import { SubmitButton } from "@/components/SubmitButton";
 import { baht } from "@/lib/format";
 import type { Order, Rating, Shop } from "@/lib/types";
+import { isOpenToday, openDaysText } from "@/lib/hours";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +50,7 @@ export default async function ShopDashboard() {
   const incoming = list.filter((o) => o.status === "pending");
   const inProgress = list.filter((o) => ["accepted", "preparing", "ready"].includes(o.status));
   const done = list.filter((o) => o.status === "completed");
-  const revenue = done.reduce((n, o) => n + Number(o.total), 0);
+  const revenue = list.filter((o) => o.payment_status === "paid" && o.status !== "cancelled").reduce((n, o) => n + Number(o.total), 0);
   const r = rating as Rating | null;
 
   return (
@@ -61,15 +62,21 @@ export default async function ShopDashboard() {
         <div className="flex-1">
           <h1 className="text-2xl font-extrabold">{shop.name_en}</h1>
           <p className="text-stone-600" lang="th">{shop.name_th}</p>
-          <Stars value={r?.avg_rating} count={r?.review_count} />
+          <Link href="/shop/reviews" className="hover:underline"><Stars value={r?.avg_rating} count={r?.review_count} /></Link>
         </div>
         <div className="flex flex-wrap gap-2">
           <Toggle field="is_open" on={shop.is_open} labelOn="● Open now" labelOff="Closed · tap to open" />
-          <Toggle field="delivery_available" on={shop.delivery_available} labelOn="🛵 Delivery on" labelOff="Delivery off" />
+          <Toggle field="delivery_available" on={shop.delivery_available} labelOn="🛵 Free delivery on" labelOff="Delivery off" />
+          <Link href="/shop/reviews" className="btn-secondary">⭐ Reviews</Link>
           <Link href="/shop/menu" className="btn-secondary">Menu & shop info</Link>
         </div>
       </section>
 
+      {!isOpenToday(shop) && (
+        <p className="rounded-xl bg-stone-200 p-3 text-sm font-semibold text-stone-800" role="status">
+          🔒 Today is not one of your open days ({openDaysText(shop.open_days)}). Students see your shop as closed.
+        </p>
+      )}
       {!shop.promptpay_id && (
         <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800 ring-1 ring-red-200" role="alert">
           ⚠️ Add your PromptPay number in <Link href="/shop/menu" className="underline">Menu &amp; shop info</Link>. Customers cannot order until you do.
@@ -79,7 +86,7 @@ export default async function ShopDashboard() {
       <section className="grid grid-cols-3 gap-3 text-center">
         <div className="card p-3"><p className="text-2xl font-extrabold">{incoming.length}</p><p className="text-xs text-stone-600">New</p></div>
         <div className="card p-3"><p className="text-2xl font-extrabold">{inProgress.length}</p><p className="text-xs text-stone-600">In progress</p></div>
-        <div className="card p-3"><p className="text-2xl font-extrabold">{baht(revenue)}</p><p className="text-xs text-stone-600">Today ({done.length} done)</p></div>
+        <div className="card p-3"><p className="text-2xl font-extrabold">{baht(revenue)}</p><p className="text-xs text-stone-600">Paid today · {done.length} done</p></div>
       </section>
 
       <section className="space-y-3">

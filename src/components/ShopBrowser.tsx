@@ -12,6 +12,9 @@ export type ShopCard = Shop & {
   min_price: number | null;
   max_price: number | null;
   dishes: { name_th: string; name_en: string }[];
+  open_now: boolean;
+  closed_label: string;
+  days_text: string;
 };
 
 export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
@@ -31,7 +34,7 @@ export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
           const nameHit = query && (s.name_en.toLowerCase().includes(query) || s.name_th.includes(q.trim()));
           return { s, matches, visible: !query || nameHit || matches.length > 0 };
         })
-        .filter(({ s, visible }) => visible && (!openOnly || s.is_open) && (!deliveryOnly || s.delivery_available) && (budget === null || (s.min_price ?? Infinity) <= budget)),
+        .filter(({ s, visible }) => visible && (!openOnly || s.open_now) && (!deliveryOnly || s.delivery_available) && (budget === null || (s.min_price ?? Infinity) <= budget)),
     [shops, query, q, openOnly, deliveryOnly, budget]
   );
 
@@ -70,9 +73,9 @@ export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
         <p className="card p-6 text-stone-600">No shops match. Try another word or clear the filters.</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
-          {list.map(({ s, matches }) => (
-            <li key={s.id}>
-              <Link href={`/shops/${s.id}`} className={`card flex gap-4 p-4 transition hover:shadow-md ${s.is_open ? "" : "opacity-70"}`}>
+          {list.map(({ s, matches }) => {
+            const body = (
+              <>
                 <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-4xl" style={{ backgroundColor: `${s.color}22` }} aria-hidden>
                   {s.emoji}
                 </span>
@@ -84,19 +87,29 @@ export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
                     {s.min_price !== null && <span className="text-sm text-stone-600">{baht(s.min_price)}–{baht(s.max_price ?? s.min_price)}</span>}
                   </span>
                   <span className="mt-2 flex flex-wrap gap-1.5">
-                    <span className={`badge ${s.is_open ? "bg-emerald-100 text-emerald-900" : "bg-stone-200 text-stone-700"}`}>{s.is_open ? "● Open" : "Closed"}</span>
-                    {s.delivery_available && <span className="badge bg-sky-100 text-sky-900">🛵 Dorm delivery</span>}
+                    <span className={`badge ${s.open_now ? "bg-emerald-100 text-emerald-900" : "bg-stone-300 text-stone-800"}`}>{s.open_now ? "● Open" : `🔒 ${s.closed_label}`}</span>
+                    {s.open_now && s.delivery_available && <span className="badge bg-sky-100 text-sky-900">🛵 Free dorm delivery</span>}
                     {s.location && <span className="badge bg-stone-100 text-stone-700">📍 {s.location}</span>}
                   </span>
+                  {!s.open_now && <span className="mt-1 block text-xs text-stone-600">{s.days_text}</span>}
                   {matches.length > 0 && (
                     <span className="mt-2 block truncate text-xs text-brand-700">
                       Has: {matches.slice(0, 3).map((d) => d.name_en).join(", ")}
                     </span>
                   )}
                 </span>
-              </Link>
-            </li>
-          ))}
+              </>
+            );
+            return (
+              <li key={s.id}>
+                {s.open_now ? (
+                  <Link href={`/shops/${s.id}`} className="card flex gap-4 p-4 transition hover:shadow-md">{body}</Link>
+                ) : (
+                  <div aria-disabled="true" title={`${s.name_en} is ${s.closed_label.toLowerCase()}`} className="card flex cursor-not-allowed gap-4 bg-stone-100 p-4 opacity-60 grayscale">{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>

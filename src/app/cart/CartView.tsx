@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { placeOrder } from "@/app/actions";
 import { baht, ORDER_TYPE_LABEL } from "@/lib/format";
 import type { OrderType, Shop } from "@/lib/types";
+import { closedLabel, isOpenNow } from "@/lib/hours";
 
 function bangkokNowMinutes() {
   const parts = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Bangkok" }).formatToParts(new Date());
@@ -49,7 +50,8 @@ export function CartView({ signedIn, defaults }: { signedIn: boolean; defaults: 
   }, [shop?.close_time]);
 
   const subtotal = cart.lines.reduce((n, l) => n + l.price * l.quantity, 0);
-  const fee = type === "delivery" && shop ? Number(shop.delivery_fee) : 0;
+  const fee = 0;
+  const openNow = shop ? isOpenNow(shop) : true;
 
   if (cart.lines.length === 0) {
     return (
@@ -150,17 +152,17 @@ export function CartView({ signedIn, defaults }: { signedIn: boolean; defaults: 
 
       <div className="card space-y-1 p-4 text-sm">
         <div className="flex justify-between"><span>Subtotal</span><span>{baht(subtotal)}</span></div>
-        {type === "delivery" && <div className="flex justify-between"><span>Delivery fee</span><span>{baht(fee)}</span></div>}
+        {type === "delivery" && <div className="flex justify-between"><span>Dorm delivery</span><span className="font-semibold text-emerald-700">Free</span></div>}
         <div className="flex justify-between pt-1 text-lg font-extrabold"><span>Total</span><span>{baht(subtotal + fee)}</span></div>
         <p className="pt-1 text-xs text-stone-500">💳 Next step: pay by PromptPay QR. The shop confirms your payment, then starts cooking.</p>
       </div>
 
       {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200" role="alert">{error}</p>}
       {shop && !shop.promptpay_id && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">This shop has not set up PromptPay yet, so it cannot take orders.</p>}
-      {shop && !shop.is_open && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">This shop is closed right now.</p>}
+      {shop && !openNow && <p className="rounded-xl bg-stone-200 p-3 text-sm font-semibold text-stone-800">🔒 This shop is {closedLabel(shop).toLowerCase()}. You cannot order from it.</p>}
 
       {signedIn ? (
-        <button className="btn-primary w-full !py-3.5 !text-base" onClick={submit} disabled={pending || (shop ? !shop.is_open || !shop.promptpay_id : false)}>
+        <button className="btn-primary w-full !py-3.5 !text-base" onClick={submit} disabled={pending || (shop ? !openNow || !shop.promptpay_id : false)}>
           {pending ? "Placing order…" : `Place order & pay · ${baht(subtotal + fee)}`}
         </button>
       ) : (

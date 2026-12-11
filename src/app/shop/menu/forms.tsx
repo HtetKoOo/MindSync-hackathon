@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { saveMenuItem, updateShop, type ActionResult } from "@/app/actions";
 import type { MenuItem, Shop } from "@/lib/types";
+import { DAY_SHORT } from "@/lib/hours";
 
 const FOOD_EMOJI = ["🍛", "🍚", "🍜", "🍝", "🍗", "🍳", "🥚", "🌶️", "🍤", "🥩", "🥘", "🥣", "🍱", "🥗", "🫓", "🧋", "☕", "🍋", "🥭", "🍰"];
 
@@ -86,10 +87,18 @@ export function ShopInfoForm({ shop }: { shop: Shop }) {
         <input id="s-pp" name="promptpay_id" inputMode="numeric" defaultValue={shop.promptpay_id ?? ""} className="input" placeholder="08x-xxx-xxxx" />
         <p className="mt-1 text-xs text-stone-500">Customers pay you by scanning a PromptPay QR made from this number. Required to receive orders.</p>
       </div>
-      <div>
-        <label className="label" htmlFor="s-fee">Dorm delivery fee (฿)</label>
-        <input id="s-fee" name="delivery_fee" type="number" min={0} defaultValue={shop.delivery_fee} className="input" />
-      </div>
+      <fieldset className="sm:col-span-2">
+        <legend className="label">Open days</legend>
+        <div className="flex flex-wrap gap-2">
+          {[1, 2, 3, 4, 5, 6, 0].map((d) => (
+            <label key={d} className="flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold ring-1 ring-stone-300 has-[:checked]:bg-brand-50 has-[:checked]:ring-2 has-[:checked]:ring-brand-500">
+              <input type="checkbox" name="open_days" value={d} defaultChecked={(shop.open_days ?? [0, 1, 2, 3, 4, 5, 6]).includes(d)} className="accent-brand-500" />
+              {DAY_SHORT[d]}
+            </label>
+          ))}
+        </div>
+        <p className="mt-1 text-xs text-stone-500">On other days your shop shows as closed and cannot receive orders. Dorm delivery is always free for students.</p>
+      </fieldset>
       <div>
         <label className="label" htmlFor="s-open">Opens</label>
         <input id="s-open" name="open_time" type="time" defaultValue={shop.open_time ?? ""} className="input" />

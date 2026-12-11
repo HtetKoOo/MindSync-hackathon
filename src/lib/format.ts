@@ -5,7 +5,7 @@ export const baht = (n: number | string) => `฿${Number(n).toLocaleString("en-U
 export const ORDER_TYPE_LABEL: Record<OrderType, { label: string; icon: string }> = {
   dine_in: { label: "Dine in", icon: "🍽️" },
   takeaway: { label: "Take away", icon: "🥡" },
-  delivery: { label: "Dorm delivery", icon: "🛵" },
+  delivery: { label: "Dorm delivery (free)", icon: "🛵" },
 };
 
 export const STATUS_LABEL: Record<OrderStatus, { label: string; className: string }> = {

@@ -161,13 +161,28 @@ export async function updateShop(_prev: ActionResult | null, fd: FormData): Prom
       phone: str(fd, "phone") || null,
       open_time: str(fd, "open_time") || null,
       close_time: str(fd, "close_time") || null,
-      delivery_fee: Number(fd.get("delivery_fee") || 0),
+      open_days: fd.getAll("open_days").map(Number).filter((d) => d >= 0 && d <= 6),
     })
     .eq("id", shopId);
   if (error) return { ok: false, message: error.message };
   revalidatePath("/shop");
   revalidatePath("/");
   return { ok: true, message: "Shop details saved." };
+}
+
+export async function updateProfile(_prev: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const profile = await getProfile();
+  if (!profile) return { ok: false, message: "Please sign in." };
+  const fullName = str(fd, "full_name");
+  if (!fullName) return { ok: false, message: "Please enter your name." };
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("profiles")
+    .update({ full_name: fullName, phone: str(fd, "phone") || null, dorm: str(fd, "dorm") || null })
+    .eq("id", profile.id);
+  if (error) return { ok: false, message: error.message };
+  revalidatePath("/profile");
+  return { ok: true, message: "Profile saved." };
 }
 
 export async function toggleShopFlag(fd: FormData) {

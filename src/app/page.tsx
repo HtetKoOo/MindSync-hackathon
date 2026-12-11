@@ -1,13 +1,14 @@
 import { createClient } from "@/lib/supabase/server";
 import { ShopBrowser, type ShopCard } from "@/components/ShopBrowser";
 import type { Rating, Shop } from "@/lib/types";
+import { closedLabel, isOpenNow, openDaysText } from "@/lib/hours";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const supabase = await createClient();
   const [{ data: shops, error: shopsError }, { data: ratings }, { data: dishes }] = await Promise.all([
-    supabase.from("shops").select("*").eq("is_active", true).order("is_open", { ascending: false }).order("name_en"),
+    supabase.from("shops").select("*").eq("is_active", true).order("name_en"),
     supabase.from("shop_ratings").select("*"),
     supabase.from("menu_items").select("shop_id, price, name_th, name_en"),
   ]);
@@ -25,9 +26,13 @@ export default async function HomePage() {
       min_price: prices.length ? Math.min(...prices) : null,
       max_price: prices.length ? Math.max(...prices) : null,
       dishes: mine.map((d) => ({ name_th: d.name_th, name_en: d.name_en })),
+      open_now: isOpenNow(s),
+      closed_label: closedLabel(s),
+      days_text: openDaysText(s.open_days),
     };
   });
-  const openCount = list.filter((s) => s.is_open).length;
+  cards.sort((a, b) => Number(b.open_now) - Number(a.open_now));
+  const openCount = cards.filter((s) => s.open_now).length;
 
   return (
     <div className="space-y-6">
