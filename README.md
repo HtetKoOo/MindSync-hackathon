@@ -54,3 +54,7 @@ Shop owners get a simple dashboard. They accept orders, move them through *accep
 ## Next steps
 
 KBU single sign-on, automatic payment confirmation through a payment gateway, real photos uploaded by shops, push notifications when food is ready, filters for halal, vegetarian, spicy level and budget, and a "show to vendor" Thai order card for international students.
+
+## Photo credits
+
+Demo food and shop photos are loaded from [Wikimedia Commons](https://commons.wikimedia.org) under their free licences (CC BY / CC BY-SA), by their respective authors, including Takeaway and Vyacheslav Argenberg. See each file page on Commons for the author and licence: Khao_mun_kai_CM.jpg, 2013_Khao_man_kai_CM.jpg, 2013_Khao_man_kai_Chiang_Mai.jpg, Khao_mok_kai.JPG, Matsaman_nuea.jpg, Thaifriedrice.jpg, Kraphao_mu_khai_dao.jpg, Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg, Phat_Thai_kung_Chang_Khien_street_stall.jpg, Khao_phat_kraphao_mu.jpg, Kafae_boran_Chiang_Mai.jpg, NCI_iced_tea.jpg, Thai_noodle_soup,_Khao_Yai,_Thailand.jpg.
