@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { ReviewList } from "@/components/ReviewList";
 import { Stars } from "@/components/Stars";
+import { FoodImage } from "@/components/FoodImage";
 import type { MenuItem, Rating, Review, Shop } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -57,7 +58,7 @@ export default async function ShopReviewsPage() {
               <li key={m.id} className="card p-3">
                 <details>
                   <summary className="flex cursor-pointer list-none items-center gap-3">
-                    <span className="text-3xl" aria-hidden>{m.emoji}</span>
+                    <FoodImage src={m.image_url} emoji={m.emoji} alt={m.name_en} />
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold" lang="th">{m.name_th}</span>
                       <span className="block text-sm text-stone-600">{m.name_en}</span>

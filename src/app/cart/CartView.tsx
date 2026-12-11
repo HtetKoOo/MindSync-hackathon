@@ -9,6 +9,7 @@ import { placeOrder } from "@/app/actions";
 import { baht, ORDER_TYPE_LABEL } from "@/lib/format";
 import type { OrderType, Shop } from "@/lib/types";
 import { closedLabel, isOpenNow } from "@/lib/hours";
+import { FoodImage } from "@/components/FoodImage";
 
 function bangkokNowMinutes() {
   const parts = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Bangkok" }).formatToParts(new Date());
@@ -94,7 +95,7 @@ export function CartView({ signedIn, defaults }: { signedIn: boolean; defaults: 
       <ul className="card divide-y divide-stone-100">
         {cart.lines.map((l) => (
           <li key={l.id} className="flex items-center gap-3 p-3">
-            <span className="text-3xl" aria-hidden>{l.emoji}</span>
+            <FoodImage src={l.image_url} emoji={l.emoji} alt={l.name_en} className="h-12 w-12 rounded-lg text-2xl" />
             <span className="min-w-0 flex-1">
               <span className="block font-semibold" lang="th">{l.name_th}</span>
               <span className="block text-sm text-stone-600">{l.name_en} · {baht(l.price)}</span>

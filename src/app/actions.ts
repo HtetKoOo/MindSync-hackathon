@@ -211,6 +211,7 @@ export async function saveMenuItem(_prev: ActionResult | null, fd: FormData): Pr
     name_en,
     price,
     emoji: str(fd, "emoji") || "🍛",
+    image_url: str(fd, "image_url") || null,
     category: str(fd, "category") || null,
     description: str(fd, "description") || null,
   };

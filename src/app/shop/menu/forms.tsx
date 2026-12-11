@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { saveMenuItem, updateShop, type ActionResult } from "@/app/actions";
 import type { MenuItem, Shop } from "@/lib/types";
 import { DAY_SHORT } from "@/lib/hours";
+import { ImageUpload } from "@/components/ImageUpload";
 
 const FOOD_EMOJI = ["🍛", "🍚", "🍜", "🍝", "🍗", "🍳", "🥚", "🌶️", "🍤", "🥩", "🥘", "🥣", "🍱", "🥗", "🫓", "🧋", "☕", "🍋", "🥭", "🍰"];
 
@@ -18,6 +19,10 @@ export function MenuItemForm({ item }: { item?: MenuItem }) {
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
       {item && <input type="hidden" name="id" value={item.id} />}
+      <div className="sm:col-span-2">
+        <span className="label">Food photo</span>
+        <ImageUpload name="image_url" defaultUrl={item?.image_url} emoji={item?.emoji ?? "🍛"} id={`img-${k}`} />
+      </div>
       <div>
         <label className="label" htmlFor={`th-${k}`}>Name (Thai)</label>
         <input id={`th-${k}`} name="name_th" defaultValue={item?.name_th} required className="input" lang="th" />
@@ -35,7 +40,7 @@ export function MenuItemForm({ item }: { item?: MenuItem }) {
         <input id={`cat-${k}`} name="category" defaultValue={item?.category ?? ""} className="input" placeholder="Rice, Noodles, Drink…" />
       </div>
       <div>
-        <label className="label" htmlFor={`emoji-${k}`}>Picture</label>
+        <label className="label" htmlFor={`emoji-${k}`}>Icon (shown when there is no photo)</label>
         <select id={`emoji-${k}`} name="emoji" defaultValue={item?.emoji ?? "🍛"} className="input text-xl">
           {FOOD_EMOJI.map((e) => <option key={e} value={e}>{e}</option>)}
         </select>

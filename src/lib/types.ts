@@ -42,6 +42,7 @@ export type MenuItem = {
   emoji: string;
   price: number;
   is_available: boolean;
+  image_url: string | null;
 };
 
 export type Review = {

@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { deleteMenuItem, toggleItemAvailable } from "@/app/actions";
 import { SubmitButton } from "@/components/SubmitButton";
 import { Switch } from "@/components/Switch";
+import { FoodImage } from "@/components/FoodImage";
 import { baht } from "@/lib/format";
 import type { MenuItem, Shop } from "@/lib/types";
 import { MenuItemForm, ShopInfoForm } from "./forms";
@@ -30,7 +31,7 @@ export default async function ManageMenu() {
           {items.map((m) => (
             <li key={m.id} className="card p-3">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-3xl" aria-hidden>{m.emoji}</span>
+                <FoodImage src={m.image_url} emoji={m.emoji} alt={m.name_en} />
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold" lang="th">{m.name_th}</span>
                   <span className="block text-sm text-stone-600">{m.name_en} · {baht(m.price)}{m.category ? ` · ${m.category}` : ""}</span>

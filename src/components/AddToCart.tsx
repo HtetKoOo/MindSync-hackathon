@@ -5,7 +5,7 @@ import { useCart } from "./CartProvider";
 
 type Props = {
   shop: { id: string; name: string };
-  item: { id: string; name_th: string; name_en: string; emoji: string; price: number };
+  item: { id: string; name_th: string; name_en: string; emoji: string; image_url?: string | null; price: number };
   disabled?: boolean;
   disabledLabel?: string;
 };

@@ -7,6 +7,7 @@ export type CartLine = {
   name_th: string;
   name_en: string;
   emoji: string;
+  image_url?: string | null;
   price: number;
   quantity: number;
 };

@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirectShopOwner } from "@/lib/auth";
 import { Stars } from "@/components/Stars";
 import { AddToCart } from "@/components/AddToCart";
+import { FoodImage } from "@/components/FoodImage";
 import { ReviewForm } from "@/components/ReviewForm";
 import { ReviewList } from "@/components/ReviewList";
 import { baht } from "@/lib/format";
@@ -35,7 +36,11 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
       <Link href={`/shops/${s.id}`} className="text-sm font-semibold text-stone-600 hover:text-stone-900">← {s.name_en}</Link>
 
       <section className="card overflow-hidden">
-        <div className="grid h-44 place-items-center text-8xl" style={{ backgroundColor: `${s.color}22` }} aria-hidden>{m.emoji}</div>
+        {m.image_url ? (
+          <FoodImage src={m.image_url} emoji={m.emoji} alt={m.name_en} className="h-56 w-full sm:h-72" />
+        ) : (
+          <div className="grid h-44 place-items-center text-8xl" style={{ backgroundColor: `${s.color}22` }} aria-hidden>{m.emoji}</div>
+        )}
         <div className="space-y-2 p-5">
           <h1 className="text-2xl font-extrabold" lang="th">{m.name_th}</h1>
           <p className="text-lg text-stone-700">{m.name_en}</p>
@@ -48,7 +53,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
           <div className="pt-2">
             <AddToCart
               shop={{ id: s.id, name: s.name_en }}
-              item={{ id: m.id, name_th: m.name_th, name_en: m.name_en, emoji: m.emoji, price: Number(m.price) }}
+              item={{ id: m.id, name_th: m.name_th, name_en: m.name_en, emoji: m.emoji, image_url: m.image_url, price: Number(m.price) }}
               disabled={!m.is_available || !isOpenNow(s)}
               disabledLabel={!m.is_available ? "Sold out" : "Shop closed"}
             />

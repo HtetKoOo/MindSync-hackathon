@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirectShopOwner } from "@/lib/auth";
 import { Stars } from "@/components/Stars";
 import { AddToCart } from "@/components/AddToCart";
+import { FoodImage } from "@/components/FoodImage";
 import { ReviewForm } from "@/components/ReviewForm";
 import { ReviewList } from "@/components/ReviewList";
 import { baht } from "@/lib/format";
@@ -85,7 +86,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
                 return (
                   <li key={m.id} className={`card flex items-center gap-3 p-3 ${m.is_available ? "" : "opacity-60"}`}>
                     <Link href={`/items/${m.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-stone-100 text-3xl" aria-hidden>{m.emoji}</span>
+                      <FoodImage src={m.image_url} emoji={m.emoji} alt={m.name_en} className="h-16 w-16 rounded-xl text-3xl" />
                       <span className="min-w-0">
                         <span className="block font-semibold leading-snug" lang="th">{m.name_th}</span>
                         <span className="block text-sm leading-snug text-stone-600">{m.name_en}</span>
@@ -97,7 +98,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
                     </Link>
                     <AddToCart
                       shop={{ id: s.id, name: s.name_en }}
-                      item={{ id: m.id, name_th: m.name_th, name_en: m.name_en, emoji: m.emoji, price: Number(m.price) }}
+                      item={{ id: m.id, name_th: m.name_th, name_en: m.name_en, emoji: m.emoji, image_url: m.image_url, price: Number(m.price) }}
                       disabled={!m.is_available || !openNow}
                       disabledLabel={!m.is_available ? "Sold out" : "Closed"}
                     />
