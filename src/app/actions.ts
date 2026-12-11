@@ -158,6 +158,7 @@ export async function updateShop(_prev: ActionResult | null, fd: FormData): Prom
       name_en: str(fd, "name_en"),
       description: str(fd, "description") || null,
       emoji: str(fd, "emoji") || "🍜",
+      image_url: str(fd, "image_url") || null,
       location: str(fd, "location") || null,
       phone: str(fd, "phone") || null,
       open_time: str(fd, "open_time") || null,

@@ -45,10 +45,14 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
     <div className="space-y-6">
       <Link href="/" className="text-sm font-semibold text-stone-600 hover:text-stone-900">← All shops</Link>
 
-      <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-        <span className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl text-5xl" style={{ backgroundColor: `${s.color}22` }} aria-hidden>
-          {s.emoji}
-        </span>
+      <section className="card flex flex-col gap-4 overflow-hidden p-5 sm:flex-row sm:items-center">
+        {s.image_url ? (
+          <FoodImage src={s.image_url} emoji={s.emoji} alt={s.name_en} className="h-40 w-full rounded-2xl sm:h-28 sm:w-40" />
+        ) : (
+          <span className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl text-5xl" style={{ backgroundColor: `${s.color}22` }} aria-hidden>
+            {s.emoji}
+          </span>
+        )}
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-extrabold">{s.name_en}</h1>
           <p className="text-stone-600" lang="th">{s.name_th}</p>
@@ -85,7 +89,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
                 const r = ratingBy.get(m.id);
                 return (
                   <li key={m.id} className={`card flex items-center gap-3 p-3 ${m.is_available ? "" : "opacity-60"}`}>
-                    <Link href={`/items/${m.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+                    <Link href={`/items/${m.id}`} prefetch className="flex min-w-0 flex-1 items-center gap-3">
                       <FoodImage src={m.image_url} emoji={m.emoji} alt={m.name_en} className="h-16 w-16 rounded-xl text-3xl" />
                       <span className="min-w-0">
                         <span className="block font-semibold leading-snug" lang="th">{m.name_th}</span>

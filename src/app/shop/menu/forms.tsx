@@ -61,6 +61,10 @@ export function ShopInfoForm({ shop }: { shop: Shop }) {
   const [state, action, pending] = useActionState<ActionResult | null, FormData>(updateShop, null);
   return (
     <form action={action} className="card grid gap-3 p-4 sm:grid-cols-2">
+      <div className="sm:col-span-2">
+        <span className="label">Shop photo</span>
+        <ImageUpload name="image_url" defaultUrl={shop.image_url} emoji={shop.emoji} id="shop-img" />
+      </div>
       <div>
         <label className="label" htmlFor="s-th">Shop name (Thai)</label>
         <input id="s-th" name="name_th" defaultValue={shop.name_th} required className="input" lang="th" />
@@ -74,7 +78,7 @@ export function ShopInfoForm({ shop }: { shop: Shop }) {
         <input id="s-desc" name="description" defaultValue={shop.description ?? ""} className="input" />
       </div>
       <div>
-        <label className="label" htmlFor="s-emoji">Shop picture</label>
+        <label className="label" htmlFor="s-emoji">Shop icon (shown when there is no photo)</label>
         <select id="s-emoji" name="emoji" defaultValue={shop.emoji} className="input text-xl">
           {["🍜", "🍛", "🍗", "🍳", "🧋", "☕", "🥗", "🍱", "🍰", "🥘"].map((e) => <option key={e} value={e}>{e}</option>)}
         </select>

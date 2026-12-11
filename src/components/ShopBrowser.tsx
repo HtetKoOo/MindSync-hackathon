@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Stars } from "./Stars";
+import { FoodImage } from "./FoodImage";
 import { baht } from "@/lib/format";
 import type { Shop } from "@/lib/types";
 
@@ -76,9 +77,13 @@ export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
           {list.map(({ s, matches }) => {
             const body = (
               <>
-                <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-4xl" style={{ backgroundColor: `${s.color}22` }} aria-hidden>
-                  {s.emoji}
-                </span>
+                {s.image_url ? (
+                  <FoodImage src={s.image_url} emoji={s.emoji} alt={s.name_en} className="h-20 w-20 rounded-2xl text-4xl" />
+                ) : (
+                  <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl text-4xl" style={{ backgroundColor: `${s.color}22` }} aria-hidden>
+                    {s.emoji}
+                  </span>
+                )}
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-base font-bold">{s.name_en}</span>
                   <span className="block truncate text-sm text-stone-600" lang="th">{s.name_th}</span>
@@ -103,7 +108,7 @@ export function ShopBrowser({ shops }: { shops: ShopCard[] }) {
             return (
               <li key={s.id}>
                 {s.open_now ? (
-                  <Link href={`/shops/${s.id}`} className="card flex gap-4 p-4 transition hover:shadow-md">{body}</Link>
+                  <Link href={`/shops/${s.id}`} prefetch className="card flex gap-4 p-4 transition hover:-translate-y-0.5 hover:shadow-md">{body}</Link>
                 ) : (
                   <div aria-disabled="true" title={`${s.name_en} is ${s.closed_label.toLowerCase()}`} className="card flex cursor-not-allowed gap-4 bg-stone-100 p-4 opacity-60 grayscale">{body}</div>
                 )}

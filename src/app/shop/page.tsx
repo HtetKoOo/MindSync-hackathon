@@ -7,6 +7,7 @@ import { NewOrderAlert } from "@/components/NewOrderAlert";
 import { OrderCard } from "@/components/OrderCard";
 import { Stars } from "@/components/Stars";
 import { Switch } from "@/components/Switch";
+import { FoodImage } from "@/components/FoodImage";
 import { baht } from "@/lib/format";
 import type { Order, Rating, Shop } from "@/lib/types";
 import { isOpenToday, openDaysText } from "@/lib/hours";
@@ -46,7 +47,7 @@ export default async function ShopDashboard() {
       <AutoRefresh seconds={5} />
       <NewOrderAlert pending={incoming.length + list.filter((o) => o.payment_status === "claimed").length} />
       <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-        <span className="text-5xl" aria-hidden>{shop.emoji}</span>
+        <FoodImage src={shop.image_url} emoji={shop.emoji} alt={shop.name_en} className="h-16 w-16 rounded-2xl text-4xl" />
         <div className="flex-1">
           <h1 className="text-2xl font-extrabold">{shop.name_en}</h1>
           <p className="text-stone-600" lang="th">{shop.name_th}</p>

@@ -30,6 +30,7 @@ export type Shop = {
   delivery_fee: number;
   promptpay_id: string | null;
   open_days: number[];
+  image_url: string | null;
 };
 
 export type MenuItem = {
